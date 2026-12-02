@@ -1,0 +1,72 @@
+/* Aiorbust motion kit: glowing glass on black. Tokens from the platform's web/src/app/globals.css,
+   layout language from references/design.md. Approved example: preview/slide3.html. Change colors here only. */
+@font-face { font-family: "Inter Variable"; font-weight: 100 900; src: url(inter.woff2) format("woff2"); }
+@font-face { font-family: "Geist Mono Variable"; font-weight: 100 900; src: url(geist-mono.woff2) format("woff2"); }
+
+:root {
+  --ground: #070606; --text: #ffffff; --muted: rgb(255 255 255 / 0.6);
+  --flame: #f67f1b; --flame-from: #f46614; --flame-to: #f89722; --on-flame: #151515;
+  --flame-grad: linear-gradient(135deg, var(--flame-from), var(--flame-to));
+  --edge: rgb(255 196 140 / 0.75); --edge-on: #ffe0bf; --wire: #ffd2a3;
+  /* state: only when it is true */
+  --ready: #22c55e; --working: #3b82f6; --act: #eab308; --failed: #ef4444;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+body.alpha { background: transparent; }
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); color: var(--text);
+        font-family: "Inter Variable"; font-weight: 500; }
+.alpha #root { background: transparent; }
+.full { position: absolute; inset: 0; }
+
+/* the frame: a big warm glow rising from the bottom and both lower corners, dark middle */
+.ground { position: absolute; inset: 0; pointer-events: none; background:
+  radial-gradient(ellipse 75% 45% at 50% 104%, rgb(246 127 27 / .62), rgb(244 102 20 / .18) 55%, transparent 80%),
+  radial-gradient(ellipse 34% 55% at 0% 100%, rgb(244 102 20 / .75), transparent 70%),
+  radial-gradient(ellipse 34% 55% at 100% 100%, rgb(248 151 34 / .60), transparent 70%),
+  radial-gradient(ellipse 120% 90% at 50% 30%, transparent 55%, rgb(246 127 27 / .10) 100%); }
+
+/* glass card: dark see-through fill, thin warm edge, soft glow. .on = the active one, one per screen */
+.glass { position: absolute; border-radius: 22px; padding: 30px 34px;
+  background: linear-gradient(160deg, rgb(40 26 18 / .75), rgb(14 11 10 / .85)); border: 2px solid var(--edge);
+  box-shadow: 0 0 22px rgb(246 127 27 / .45), 0 0 60px rgb(246 127 27 / .18), inset 0 0 30px rgb(246 127 27 / .10); }
+.glass.on { border-color: var(--edge-on);
+  box-shadow: 0 0 30px rgb(246 127 27 / .75), 0 0 90px rgb(246 127 27 / .35), inset 0 0 40px rgb(246 127 27 / .18); }
+.num { display: block; font-weight: 800; font-size: 84px; letter-spacing: -.04em; line-height: 1; }
+.label { display: block; font-weight: 700; font-size: 34px; }
+
+/* stat row: icon, small uppercase label, bold value */
+.stat { display: flex; align-items: center; gap: 18px; padding: 16px 26px; border-radius: 16px; font-size: 26px;
+  background: rgb(20 14 11 / .8); border: 2px solid var(--edge); box-shadow: 0 0 18px rgb(246 127 27 / .35); }
+.stat .k { text-transform: uppercase; letter-spacing: .12em; font-weight: 700; color: var(--muted); }
+.stat .v { margin-left: auto; font-weight: 800; font-size: 40px; letter-spacing: -.03em; }
+
+/* the wire, drawn in an <svg class="full">: warm core, orange glow, dots at the joints */
+.wire { fill: none; stroke: var(--wire); stroke-width: 3; filter: drop-shadow(0 0 6px #f89722) drop-shadow(0 0 16px rgb(246 127 27 / .7)); }
+.dot { fill: #fff3e6; filter: drop-shadow(0 0 8px #f89722); }
+
+/* media frame with viewfinder corners */
+.frame { position: absolute; border-radius: 18px; overflow: hidden; border: 2px solid var(--edge);
+  box-shadow: 0 0 26px rgb(246 127 27 / .5), 0 0 80px rgb(246 127 27 / .2); }
+.frame::after { content: ""; position: absolute; inset: 18px; pointer-events: none;
+  background:
+    linear-gradient(var(--wire), var(--wire)) top left / 34px 3px no-repeat, linear-gradient(var(--wire), var(--wire)) top left / 3px 34px no-repeat,
+    linear-gradient(var(--wire), var(--wire)) top right / 34px 3px no-repeat, linear-gradient(var(--wire), var(--wire)) top right / 3px 34px no-repeat,
+    linear-gradient(var(--wire), var(--wire)) bottom left / 34px 3px no-repeat, linear-gradient(var(--wire), var(--wire)) bottom left / 3px 34px no-repeat,
+    linear-gradient(var(--wire), var(--wire)) bottom right / 34px 3px no-repeat, linear-gradient(var(--wire), var(--wire)) bottom right / 3px 34px no-repeat; }
+
+/* logo chip and tags */
+.chip { display: inline-flex; align-items: center; gap: 14px; padding: 14px 30px; border-radius: 999px; font-weight: 700; font-size: 34px;
+  background: rgb(20 14 11 / .85); border: 2px solid var(--edge); box-shadow: 0 0 20px rgb(246 127 27 / .4); }
+.ready { color: var(--ready); } .working { color: var(--working); } .act { color: var(--act); } .failed { color: var(--failed); }
+
+/* subtitle: one line, white, bottom centre, no box */
+.sub { position: absolute; left: 0; right: 0; bottom: 70px; text-align: center; font-size: 38px; font-weight: 500;
+  text-shadow: 0 2px 12px rgb(0 0 0 / .8); }
+
+.display { font-weight: 800; letter-spacing: -.035em; line-height: 1.02; }
+.display em { font-style: normal; background: var(--flame-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.mono { font-family: "Geist Mono Variable"; letter-spacing: -.02em; }
+.muted { color: var(--muted); }
+.logo { display: inline-flex; align-items: center; gap: 18px; font-weight: 700; letter-spacing: -.03em; }
+.logo img { border-radius: 22%; }

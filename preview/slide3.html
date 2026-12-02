@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../.claude/skills/aiorbust-video/kit/brand.css">
+<style>
+  /* ground: black, a big warm glow rising from the bottom and the lower corners */
+  #root { background: #070606; }
+  .glow { position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 75% 45% at 50% 104%, rgb(246 127 27 / .62), rgb(244 102 20 / .18) 55%, transparent 80%),
+      radial-gradient(ellipse 34% 55% at 0% 100%, rgb(244 102 20 / .75), transparent 70%),
+      radial-gradient(ellipse 34% 55% at 100% 100%, rgb(248 151 34 / .60), transparent 70%),
+      radial-gradient(ellipse 120% 90% at 50% 30%, transparent 55%, rgb(246 127 27 / .10) 100%),
+      radial-gradient(ellipse 70% 60% at 50% 40%, rgb(30 20 14 / .9), transparent 80%); }
+
+  /* the wire: thin, warm-white core, orange glow, dots at the joints */
+  svg { position: absolute; inset: 0; overflow: visible; }
+  .wire { fill: none; stroke: #ffd2a3; stroke-width: 3; filter: drop-shadow(0 0 6px #f89722) drop-shadow(0 0 16px rgb(246 127 27 / .7)); }
+  .dot { fill: #fff3e6; filter: drop-shadow(0 0 8px #f89722); }
+
+  /* glass card: dark see-through fill, thin bright edge, soft outer glow */
+  .card { position: absolute; width: 300px; height: 200px; border-radius: 22px; padding: 30px 34px;
+    background: linear-gradient(160deg, rgb(40 26 18 / .75), rgb(14 11 10 / .85));
+    border: 2px solid rgb(255 196 140 / .75);
+    box-shadow: 0 0 22px rgb(246 127 27 / .45), 0 0 60px rgb(246 127 27 / .18), inset 0 0 30px rgb(246 127 27 / .10); }
+  .card b { display: block; font-weight: 800; font-size: 84px; letter-spacing: -.04em; line-height: 1; color: #fff; }
+  .card span { display: block; margin-top: 20px; font-weight: 700; font-size: 34px; color: #fff; }
+  .card.on { border-color: #ffe0bf; box-shadow: 0 0 30px rgb(246 127 27 / .75), 0 0 90px rgb(246 127 27 / .35), inset 0 0 40px rgb(246 127 27 / .18); }
+
+  .sub { position: absolute; left: 0; right: 0; bottom: 70px; text-align: center; font-size: 38px; font-weight: 500; color: #fff;
+         text-shadow: 0 2px 12px rgb(0 0 0 / .8); }
+  .mark { position: absolute; top: 56px; left: 70px; }
+</style></head>
+<body><div id="root">
+  <div class="glow"></div>
+  <div class="mark logo"><img src="../.claude/skills/aiorbust-video/kit/logo.png" width="48" height="48"><span style="font-size:30px">Aiorbust</span></div>
+  <svg viewBox="0 0 1920 1080">
+    <path class="wire" d="M 90 780 L 470 780 L 560 700 L 920 700 L 1010 610 L 1370 610 L 1460 540 L 1830 540"/>
+    <circle class="dot" cx="90" cy="780" r="7"/><circle class="dot" cx="470" cy="780" r="7"/>
+    <circle class="dot" cx="920" cy="700" r="7"/><circle class="dot" cx="1370" cy="610" r="7"/><circle class="dot" cx="1830" cy="540" r="7"/>
+  </svg>
+  <div class="card" style="left:140px;top:540px"><b>01</b><span>Character</span></div>
+  <div class="card" style="left:590px;top:460px"><b>02</b><span>Content</span></div>
+  <div class="card" style="left:1040px;top:370px"><b>03</b><span>Instagram</span></div>
+  <div class="card on" style="left:1490px;top:300px"><b>04</b><span>Fanvue</span></div>
+  <div class="sub">Four steps, from a character to your first subscribers</div>
+</div></body></html>
