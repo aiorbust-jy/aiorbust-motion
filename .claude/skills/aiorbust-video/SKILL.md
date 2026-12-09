@@ -9,6 +9,11 @@ The user should not have to describe the design. Read `references/design.md` bef
 it holds the colours, the building blocks, the motion rules and the rule for which shots are code and
 which come from a video model. The approved example is `preview/slide3.html`.
 
+Then read `references/jason-feedback.md`. It is everything Jason asked for on the Fanvue guide video:
+no time bar, no captions, no ladder cards, simple animated bullets, real posts and screens over icons,
+B-roll from MiniMax H3, queue fixes until he says go. Where it disagrees with this file or
+`design.md`, it wins. The worked example of all of it is `video/fanvue-intro/build.py`.
+
 ## Workflow
 1. **Facts.** Every number on screen has a source. Prices carry the date they were checked.
 2. **Plan.** Sections, what each shot shows, whether it is code or a generated plate, and the exact
@@ -20,8 +25,9 @@ which come from a video model. The approved example is `preview/slide3.html`.
 
 ## Rules that are easy to break
 - Text never goes into a video-model prompt. Generated clips are plates; words go on top in code.
-- Characters and illustration animation are generated (Seedance 2.5 or MiniMax H3), not drawn in code.
-- The camera always moves, and something always carries into the next scene. Static slides are wrong.
+- Characters, B-roll and illustration animation are generated (MiniMax H3 on kie is Jason's choice), not drawn in code.
+- Graphic slides get a slow camera push-in. Screen recordings and footage never get automated camera moves.
+- Never draw the bottom time bar (progress wire and clock), and no burned-in captions unless asked.
 - Copy states the price and the next step, never how the product works (see design.md).
 - Never synthesize music or sound effects. Real recordings only, chosen by the user.
 

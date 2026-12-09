@@ -6,3 +6,7 @@ media-local/
 *.mov
 *.wav
 .env
+
+# renders and private voice files
+_work/
+voice/
