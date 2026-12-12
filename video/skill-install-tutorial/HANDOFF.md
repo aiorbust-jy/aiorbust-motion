@@ -25,7 +25,8 @@ with the aiorbust-video kit. Screen recordings carry most of it. Slides are simp
 2. `python tools/obs/obs_control.py status` and `scenes` are read-only and safe.
 3. Build the zip members will download:
    `cd video/skill-install-tutorial/skill && python -c "import shutil; shutil.make_archive('../aiorbust-skills','zip','.')"`
-   Each skill must be a top-level folder in the zip.
+   The zip holds `INSTALL-PROMPT.txt` and each skill as a top-level folder. Check with
+   `python -c "import zipfile;print(zipfile.ZipFile('aiorbust-skills.zip').namelist())"`.
 4. Memory may be tight: render with `WORKERS=2`, or `WORKERS=1` under about 3 GB free.
 
 ## Rules

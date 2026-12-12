@@ -1,6 +1,6 @@
 ---
 name: insta-format-clone
-description: Study any Instagram creator's reels and turn them into a statistics sheet you can build a new model's content plan from - Claude in Chrome reads the account's Reels tab (views per reel), yt-dlp downloads the top reels with caption, stats and thumbnail, Claude watches each one and labels format, hook and costume/source, and a script builds an HTML analysis sheet (what works, by format, by sound, by source, every reel scored). Use when the user says clone an Instagram account, study/analyse a creator's reels, download someone's top reels, "what works for @handle", reel statistics, or wants a content plan modelled on an account. Clones the FORMAT, never reposts the videos.
+description: Study any Instagram creator's reels and turn them into a statistics sheet you can build a new model's content plan from - Claude in Chrome reads the account's Reels tab (views per reel), yt-dlp downloads the top reels with caption, stats and thumbnail, Claude watches each one and labels format, hook and costume/source, and a script builds an HTML analysis sheet (what works, by format, by sound, by source, every reel scored). Use when the user says set up insta-format-clone, clone an Instagram account, study/analyse a creator's reels, download someone's top reels, "what works for @handle", reel statistics, or wants a content plan modelled on an account. Clones the FORMAT, never reposts the videos.
 ---
 
 # Instagram format clone
@@ -13,6 +13,32 @@ on PATH (`pip install -U yt-dlp`; ffmpeg from ffmpeg.org or `winget install ffmp
 `faster-whisper` is optional (spoken words per reel).
 
 Scripts are in this skill's `scripts/` folder. Below, `SK` means that folder's full path.
+
+## Setup mode
+
+When the user says "set up insta-format-clone", has just installed it, or a step fails because a tool
+is missing, check each item below in order, fix what is missing, then say what is ready. Ask before
+installing anything, and install one thing at a time so the user can follow.
+
+1. **Python 3.10+**: `python --version` (Mac: `python3 --version`). Missing: Windows
+   `winget install Python.Python.3.12`, Mac `brew install python`. A new terminal is needed after.
+2. **yt-dlp**: `yt-dlp --version`. Missing or old: `python -m pip install -U yt-dlp`.
+3. **ffmpeg**: `ffmpeg -version`. Missing: Windows `winget install Gyan.FFmpeg`, Mac `brew install ffmpeg`.
+4. **faster-whisper** (optional, offer it): `python -m pip install faster-whisper`.
+5. **Claude in Chrome**: call `tabs_context_mcp`. If the tools are missing or not connected, tell the user
+   to install the Claude in Chrome extension from the Chrome Web Store, sign in, and connect it, then
+   check again. Then ask them to make sure they are logged in to instagram.com in that Chrome.
+6. **The Instagram login file**: explain step 2's options in plain words. For a cookies file, tell them
+   to install "Get cookies.txt LOCALLY", export cookies for instagram.com only, and save it in a private
+   folder outside any reels folder. Ask only for the file's path. Never open, print or quote the file.
+   Check it with `test -s "<path>"` (or `Test-Path`), nothing more.
+
+Finish with a short checklist of what is ready and what the user still has to do, and the example
+request: `clone the format of @somecreator - top 50 reels from the last 6 months, my model is ...`.
+
+When installing this skill from a zip: each skill is a top-level folder in the zip; it must end up as
+`~/.claude/skills/<skill-name>/SKILL.md` (Windows `C:\Users\<you>\.claude\skills\...`), not one folder
+deeper. Then tell the user to restart Claude Code so it loads the skill.
 
 ## 0. Ask first (one message)
 

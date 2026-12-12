@@ -1,0 +1,20 @@
+AIORBUST SKILLS - HOW TO INSTALL
+
+1. Leave aiorbust-skills.zip in your Downloads folder (don't unzip it).
+2. Open Claude Code and paste this whole message:
+
+----------------------------------------------------------------------
+Install the Claude Code skills in aiorbust-skills.zip from my Downloads folder.
+Unzip it and put every skill folder inside it into my personal skills folder
+(~/.claude/skills/, on Windows C:\Users\<me>\.claude\skills\), so that each one
+ends up as skills/<skill-name>/SKILL.md and not one folder deeper. Replace any
+older copy of the same skill. Then tell me which skills you installed and
+remind me to restart Claude Code.
+----------------------------------------------------------------------
+
+3. Close Claude Code and open it again.
+4. Type:   set up insta-format-clone
+   Claude checks Python, yt-dlp and ffmpeg, asks before installing anything
+   missing, then walks you through Claude in Chrome and your Instagram login file.
+
+Never paste a password or the contents of your cookies file into Claude.

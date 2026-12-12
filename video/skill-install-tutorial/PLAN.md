@@ -18,14 +18,15 @@ Plan written 2026-12-12. Recording and building happen on a second machine: see 
 ## How members get the skills
 
 1. Download `aiorbust-skills.zip` from the members area (link: to be added).
-2. Paste this into Claude Code (the same text ships in the zip as `INSTALL-PROMPT.txt`):
+2. Open `INSTALL-PROMPT.txt` (in the zip; source `skill/INSTALL-PROMPT.txt`) and paste its message into
+   Claude Code. It tells Claude to unzip each skill into the personal skills folder, one level deep,
+   replace older copies and list what it installed.
 
-   > Install the skills in aiorbust-skills.zip from my Downloads folder into my Claude Code skills
-   > folder, then set up everything they need.
-
-3. Claude unzips each skill into `~/.claude/skills/<name>/` (Windows: `C:\Users\<you>\.claude\skills\`),
-   installs Python, yt-dlp and ffmpeg if missing, and says to restart Claude Code.
-4. Fallback for anyone whose install fails: move the folder by hand. The usual mistake is unzipping one
+3. Claude unzips each skill into `~/.claude/skills/<name>/` (Windows: `C:\Users\<you>\.claude\skills\`)
+   and says to restart Claude Code.
+4. After the restart they type `set up insta-format-clone`: Claude checks Python, yt-dlp and ffmpeg, asks
+   before installing what is missing, then walks them through Claude in Chrome and the cookies file.
+5. Fallback for anyone whose install fails: move the folder by hand. The usual mistake is unzipping one
    level too deep (`skills\insta-format-clone\insta-format-clone\SKILL.md`).
 
 Not offered: claude.ai's "Upload a skill". It runs skills in a cloud sandbox that cannot reach the
@@ -33,11 +34,11 @@ member's Chrome, Instagram login or yt-dlp.
 
 ### Changes to make to the skill pack before recording (still to do)
 
-- [ ] Add a setup mode to `insta-format-clone`: "set up insta-format-clone" makes Claude check and install
+- [x] Add a setup mode to `insta-format-clone`: "set up insta-format-clone" makes Claude check and install
       yt-dlp, ffmpeg and the optional faster-whisper one at a time, check Claude in Chrome is connected, and
       walk through the cookies file.
-- [ ] Add `INSTALL-PROMPT.txt` to the zip.
-- [ ] Build `aiorbust-skills.zip` with each skill as a top-level folder.
+- [x] Add `INSTALL-PROMPT.txt` to the zip (`skill/INSTALL-PROMPT.txt`).
+- [x] Build `aiorbust-skills.zip` with each skill as a top-level folder (HANDOFF.md, setup step 3).
 - [ ] Test the paste-in install on a machine with no skills folder.
 - [ ] Test a real download with a member-style cookies file (not yet done).
 
