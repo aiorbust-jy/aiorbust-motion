@@ -119,7 +119,7 @@ def main():
             f"<td>{html.escape(lab.get('format') or '')}</td>"
             f"<td>{html.escape(lab.get('hook') or '')}<br><small>{html.escape(lab.get('setting') or '')}</small></td>"
             f"<td class=cap>{html.escape((m.get('caption') or '')[:140])}</td><td>{html.escape(lab.get('sound') or '')}</td>"
-            f"<td class=cap>{html.escape(lab.get('notes') or '')}</td><td><a href=\"{m['url']}\">Instagram</a></td></tr>")
+            f"<td class=cap>{html.escape(lab.get('notes') or '')}</td><td>{('<a href=\"' + html.escape(m['url']) + '\">Instagram</a>') if m.get('url') else ''}</td></tr>")
 
     page = f"""<!doctype html><meta charset=utf-8><title>@{a.handle} — top {len(top)} reels analysis</title>
 <style>body{{font:14px/1.45 system-ui,sans-serif;margin:24px auto;max-width:1400px;padding:0 16px;color:#1a1a1a}}

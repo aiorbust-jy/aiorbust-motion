@@ -1,8 +1,15 @@
 # Skill install tutorial: plan
 
+**The step-by-step recording guide is `RECORDING.md`.** It is the source of truth for what to film.
+
+The pack has two skills: **insta-reels-download** (Chrome: reads the Reels tab, downloads every reel,
+ranks them) and **insta-reels-analyze** (any folder of reels: frame strips, Claude watches and labels each
+reel, builds the analysis page). Split so the Chrome setup only gates downloading, members can download
+without analysing, and analyse any folder they already have (they paste its path).
+
 A members' tutorial video: install Claude Code, download the Aiorbust skills pack, and get Claude Code
-to pick the skills up. The first skill in the pack is `insta-format-clone` (download an Instagram
-account's top reels and build the statistics sheet). Its source is in `skill/insta-format-clone/`.
+to pick the skills up. The first skill in the pack is the two skills (download an Instagram
+account's top reels and build the statistics sheet). Its source is in `skill/insta-reels-download/ and skill/insta-reels-analyze/`.
 
 Plan written 2026-12-12. Recording and building happen on a second machine: see `HANDOFF.md`.
 
@@ -25,10 +32,10 @@ Plan written 2026-12-12. Recording and building happen on a second machine: see 
 3. Claude unzips each skill into `~/.claude/skills/<name>/` (Windows: `C:\Users\<you>\.claude\skills\`)
    and says to restart Claude Code.
 4. Connect Claude Code to Chrome, once (steps in `INSTALL-PROMPT.txt` and in the next section).
-5. After the restart they type `set up insta-format-clone`: Claude checks Python and ffmpeg, the Chrome
+5. After the restart they type `set up insta-reels-download` and `set up insta-reels-analyze`: Claude checks Python and ffmpeg, the Chrome
    connection and the Chrome download setting, and asks before installing anything missing.
 6. Fallback for anyone whose install fails: move the folder by hand. The usual mistake is unzipping one
-   level too deep (`skills\insta-format-clone\insta-format-clone\SKILL.md`).
+   level too deep (`skills\insta-reels-download / insta-reels-analyze\insta-reels-download / insta-reels-analyze\SKILL.md`).
 
 ## What members need for the bulk download
 
@@ -62,7 +69,7 @@ member's Chrome, Instagram login or yt-dlp.
 
 ### Changes to make to the skill pack before recording (still to do)
 
-- [x] Add a setup mode to `insta-format-clone`: "set up insta-format-clone" makes Claude check and install
+- [x] Add a setup mode to the two skills: "set up insta-reels-download / insta-reels-analyze" makes Claude check and install
       yt-dlp, ffmpeg and the optional faster-whisper one at a time, check Claude in Chrome is connected, and
       walk through the Chrome connection and the Chrome download setting.
 - [x] Add `INSTALL-PROMPT.txt` to the zip (`skill/INSTALL-PROMPT.txt`).
@@ -89,9 +96,9 @@ captions, no ladder cards, real logos.
 | 4 | `s04` | First launch and sign-in | Recording: `claude`, browser sign-in (email hidden), the first prompt |
 | 5 | `s05` | Download the skills pack | Recording: members area, the zip landing in Downloads |
 | 6 | `s06` | Let Claude install it | Recording: paste the install prompt, Claude unzips the skill. One unbroken take |
-| 7 | `s07` | Check it's picked up | Recording: restart, `/insta-format-clone` or "what skills do you have?" |
+| 7 | `s07` | Check it's picked up | Recording: restart, `/insta-reels-download` or "what skills do you have?" |
 | 8 | `s08` | Connect Chrome | Recording: install the Claude extension from the Web Store, sign in, pin it; `/chrome` > enabled by default; restart Chrome; log in to Instagram |
-| 9 | `s09` | Allow downloads, then set up | Recording: `chrome://settings/content/automaticDownloads`, add `[*.]instagram.com`; then `set up insta-format-clone` ticking everything off |
+| 9 | `s09` | Allow downloads, then set up | Recording: `chrome://settings/content/automaticDownloads`, add `[*.]instagram.com`; then `set up insta-reels-download` and `set up insta-reels-analyze` ticking everything off |
 | 10 | `s10` | First run | Recording: one account, the Reels tab scrolling, reels landing in Downloads, the sheet opening. One unbroken take, sped up where it waits |
 | 11 | `s11` | Updates and if it breaks | Bullets: download the new zip and run the same prompt; common errors: Chrome not connected (Reconnect, same account), only one reel saved (the download setting), login wall (log in to Instagram in Chrome) |
 

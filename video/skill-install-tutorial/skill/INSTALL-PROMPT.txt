@@ -25,8 +25,20 @@ remind me to restart Claude Code.
 
 4. Close Claude Code and open it again.
 
-5. Type:   set up insta-format-clone
-   Claude checks everything else (Python, ffmpeg, the Chrome connection, the
-   one-time Chrome download setting) and asks before installing anything.
+5. Let Chrome save several files from Instagram (one time):
+   paste  chrome://settings/content/automaticDownloads  into Chrome's address bar,
+   under "Allowed to automatically download multiple files" click Add and type
+   [*.]instagram.com
+
+6. In Claude Code type:   set up insta-reels-download
+   then:                  set up insta-reels-analyze
+   Claude checks everything (Python, ffmpeg, the Chrome connection) and asks
+   before installing anything.
+
+USING THEM
+- Download:  download all reels from @someaccount
+             (or: download the top 50 reels from @someaccount from the last 6 months)
+- Analyse:   use insta-reels-analyze on "C:\path\to\the\reels folder"
+             my model is a ...
 
 Never paste a password into Claude.

@@ -34,8 +34,12 @@ def main():
                             f"fps=8/{dur:.2f},scale=240:-2,tile=8x1", "-frames:v", "1", str(jpg)])
         txt = sheets / f"{m['code']}.txt"
         if whisper and not txt.exists():
-            segs, _ = whisper.transcribe(str(src))
-            txt.write_text(" ".join(s.text.strip() for s in segs), encoding="utf8")
+            try:
+                segs, _ = whisper.transcribe(str(src))
+                words = " ".join(s.text.strip() for s in segs)
+            except (IndexError, RuntimeError, ValueError):   # no sound track
+                words = "[no audio track]"
+            txt.write_text(words, encoding="utf8")
         print("sheet", m["rank"], m["code"])
 
 

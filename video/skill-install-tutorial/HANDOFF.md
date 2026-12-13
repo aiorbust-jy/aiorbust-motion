@@ -1,6 +1,6 @@
 # Handoff: record and build the skill install tutorial
 
-Brief for the Claude Code session on the recording machine. Read `PLAN.md` in this folder first, then
+Brief for the Claude Code session on the recording machine. Read `RECORDING.md` (what to film, step by step) and `PLAN.md` in this folder first, then
 `.claude/skills/aiorbust-video/SKILL.md`, `references/design.md` and `references/jason-feedback.md`.
 Where they disagree, `jason-feedback.md` wins.
 
@@ -14,7 +14,7 @@ with the aiorbust-video kit. Screen recordings carry most of it. Slides are simp
 | Path | What |
 | --- | --- |
 | `video/skill-install-tutorial/PLAN.md` | Decisions, the scene list, what to confirm, what never goes on screen |
-| `video/skill-install-tutorial/skill/insta-format-clone/` | The skill members get. Build `aiorbust-skills.zip` from it (see below) |
+| `video/skill-install-tutorial/skill/insta-reels-download/ and skill/insta-reels-analyze/` | The skill members get. Build `aiorbust-skills.zip` from it (see below) |
 | `tools/obs/obs_control.py` | OBS control over obs-websocket. Reads port and password from OBS's own config at run time |
 | `video/fanvue-intro/build.py`, `recorded.py` | The worked example: scenes as HTML, rendered frame by frame, aligned to Jason's recorded WAVs |
 
