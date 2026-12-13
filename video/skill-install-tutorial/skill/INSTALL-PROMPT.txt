@@ -1,6 +1,9 @@
 AIORBUST SKILLS - HOW TO INSTALL
 
+You need: Claude Code (a paid Claude plan) and Google Chrome.
+
 1. Leave aiorbust-skills.zip in your Downloads folder (don't unzip it).
+
 2. Open Claude Code and paste this whole message:
 
 ----------------------------------------------------------------------
@@ -12,9 +15,18 @@ older copy of the same skill. Then tell me which skills you installed and
 remind me to restart Claude Code.
 ----------------------------------------------------------------------
 
-3. Close Claude Code and open it again.
-4. Type:   set up insta-format-clone
-   Claude checks Python, yt-dlp and ffmpeg, asks before installing anything
-   missing, then walks you through Claude in Chrome and your Instagram login file.
+3. Connect Claude Code to Chrome (one time):
+   a. In Chrome, install the "Claude" extension (Claude in Chrome):
+      https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn
+      Sign in with the same Claude account you use for Claude Code, and pin it.
+   b. In Claude Code, type   /chrome   and choose the option that turns Chrome
+      on by default. (Or start Claude Code with:  claude --chrome )
+   c. Close Chrome and open it again. Log in to instagram.com there.
 
-Never paste a password or the contents of your cookies file into Claude.
+4. Close Claude Code and open it again.
+
+5. Type:   set up insta-format-clone
+   Claude checks everything else (Python, ffmpeg, the Chrome connection, the
+   one-time Chrome download setting) and asks before installing anything.
+
+Never paste a password into Claude.

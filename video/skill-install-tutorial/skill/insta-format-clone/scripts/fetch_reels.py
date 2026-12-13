@@ -41,6 +41,30 @@ def ytdlp(args, auth, capture=True):
     return subprocess.run(cmd, capture_output=capture, text=True, encoding="utf8", errors="replace")
 
 
+def probe_duration(path):
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                       capture_output=True, text=True)
+    try:
+        return round(float(r.stdout.strip()), 1)
+    except ValueError:
+        return None
+
+
+def chrome_meta(code, c, handle, downloads: Path):
+    """Stats saved by chrome_reel.js, in the same shape as meta()."""
+    if code not in c:
+        return {"error": "not in the Chrome meta file (run chrome_reel.js on it)"}
+    m, ts = c[code], c[code].get("taken_at")
+    mp4 = downloads / f"igclone_{handle}_{code}.mp4"
+    return {"code": code, "url": f"https://www.instagram.com/reel/{code}/", "timestamp": ts,
+            "upload_date": dt.datetime.fromtimestamp(ts, dt.timezone.utc).strftime("%Y%m%d") if ts else None,
+            "duration": probe_duration(mp4) if mp4.exists() else None,
+            "likes": m.get("like_count"), "comments": m.get("comment_count"), "views_ytdlp": None,
+            "caption": m.get("caption") or "", "uploader": handle,
+            "track": None if (m.get("audio") or "").lower() == "original audio" else m.get("audio"),
+            "artist": m.get("artist"), "sound": m.get("audio")}
+
+
 def meta(code, auth, cache: Path):
     f = cache / f"{code}.json"
     if f.exists():
@@ -71,8 +95,14 @@ def main():
     ap.add_argument("--cookies")
     ap.add_argument("--browser")
     ap.add_argument("--sleep", type=float, default=3.0)
+    ap.add_argument("--chrome-meta", help="igclone_<handle>_meta.json from chrome_meta_dump.js: use the files "
+                    "Chrome saved instead of yt-dlp")
+    ap.add_argument("--downloads", default=str(Path.home() / "Downloads"),
+                    help="folder where Chrome saved igclone_<handle>_<code>.mp4/.jpg")
     a = ap.parse_args()
-    for tool in ("yt-dlp", "ffmpeg"):
+    chrome = json.loads(Path(a.chrome_meta).read_text(encoding="utf8")) if a.chrome_meta else None
+    downloads = Path(a.downloads)
+    for tool in (("ffmpeg", "ffprobe") if chrome else ("yt-dlp", "ffmpeg")):
         if not shutil.which(tool):
             sys.exit(f"{tool} is not on PATH. Install it first (see SKILL.md).")
     auth = ["--cookies", a.cookies] if a.cookies else ["--cookies-from-browser", a.browser] if a.browser else []
@@ -85,7 +115,7 @@ def main():
     window, older_in_a_row, failed = [], 0, 0
     for n, t in enumerate(tiles, 1):
         cached = (cache / f"{t['code']}.json").exists()
-        m = meta(t["code"], auth, cache)
+        m = chrome_meta(t["code"], chrome, a.handle, downloads) if chrome else meta(t["code"], auth, cache)
         if "error" in m:
             failed += 1
             print(f"[{n}/{len(tiles)}] {t['code']}: {m['error']}")
@@ -104,7 +134,7 @@ def main():
         else:
             older_in_a_row = 0
             window.append(m)
-        if not cached:
+        if not cached and not chrome:
             time.sleep(a.sleep)
 
     if not window:
@@ -121,7 +151,17 @@ def main():
         prefix = f"{m['rank']:02d} - {human(m['views'])} views - {date}"
         m["prefix"] = prefix
         m["file"] = f"{prefix} - {a.handle}_{m['code']}.mp4"
-        if not (out / m["file"]).exists():
+        if chrome and not (out / m["file"]).exists():
+            src = downloads / f"igclone_{a.handle}_{m['code']}.mp4"
+            if src.exists():
+                shutil.move(str(src), str(out / m["file"]))
+                jpg = downloads / f"igclone_{a.handle}_{m['code']}.jpg"
+                if jpg.exists():
+                    shutil.move(str(jpg), str(out / f"{prefix} - thumbnail.jpg"))
+                print("saved " + m["file"])
+            else:
+                print(f"MISSING {src.name}: run chrome_reel.js on it again")
+        elif not (out / m["file"]).exists():
             r = ytdlp(["-f", "bv*+ba/b", "--merge-output-format", "mp4", "--write-thumbnail",
                        "--convert-thumbnails", "jpg",
                        "-o", str(out / f"{prefix} - {a.handle}_{m['code']}.%(ext)s"),

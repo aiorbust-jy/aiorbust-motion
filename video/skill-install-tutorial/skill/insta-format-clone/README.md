@@ -14,21 +14,25 @@ It copies the FORMAT. Never repost the downloaded reels.
    - Mac/Linux: `~/.claude/skills/insta-format-clone/`
 2. Install the tools:
    - Python 3.10 or newer
-   - yt-dlp: `pip install -U yt-dlp`
+   - yt-dlp (fallback only): `pip install -U yt-dlp`
    - ffmpeg: `winget install ffmpeg` (Windows) or `brew install ffmpeg` (Mac)
    - optional: `pip install faster-whisper` (spoken words per reel)
-3. Install the Claude in Chrome extension, open Chrome and log in to Instagram there.
-4. Instagram refuses logged-out downloads, so yt-dlp needs your login as a cookies file:
-   export `cookies.txt` for instagram.com with a browser extension such as "Get cookies.txt LOCALLY",
-   save it somewhere private (not in the output folder), and never share it.
-   Or, if you use Firefox and are logged in there, the skill can use `--browser firefox`.
+3. Connect Claude Code to Chrome (one time): install the "Claude" extension in Google Chrome
+   (https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn), sign in with the
+   same Claude account as Claude Code, then type `/chrome` in Claude Code and turn Chrome on by default
+   (or start Claude Code with `claude --chrome`). Restart Chrome once and log in to instagram.com there.
+4. Let Chrome save several files from Instagram: open `chrome://settings/content/automaticDownloads`,
+   under "Allowed to automatically download multiple files" click Add and type `[*.]instagram.com`.
+5. In Claude Code type `set up insta-format-clone`: Claude checks the rest and helps fix anything missing.
+
+The reels download through your own logged-in Chrome, so no cookies file is needed. (A cookies file
+with yt-dlp is still supported as a fallback.)
 
 ## Use
 
 In Claude Code, say for example:
 
 > clone the format of @somecreator - top 50 reels from the last 6 months, my model is a fitness girl.
-> my cookies file is C:\private\ig_cookies.txt
 
 Claude will read the Reels tab (read-only), download the reels, label them and open the sheet.
 

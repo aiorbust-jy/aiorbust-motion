@@ -39,6 +39,9 @@ with the aiorbust-video kit. Screen recordings carry most of it. Slides are simp
 - **Never on screen:** see the list in `PLAN.md`. If a secret shows up, stop, tell Jason, and the take is
   redone; never keep it and blur it later without telling him.
 - **Never handle secrets.** Don't type, read out or write down the sign-in, API keys or cookie values.
+- **Claude in Chrome is required for the skill.** Read "What members need for the bulk download" in
+  `PLAN.md`. On the recording machine, scene `s08` films installing the extension and `/chrome`, so do it
+  on camera, not beforehand. You can't type `/chrome` yourself: Jason does it.
 - **Money:** nothing in this video should need generation. Any B-roll (MiniMax H3) or ElevenLabs voice
   needs the cost quoted and Jason's "go" first.
 - **Queue fixes, render on his word.** Keep a `fix-list.md` here with timestamp, scene id and the change.
