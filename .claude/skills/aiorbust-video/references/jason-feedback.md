@@ -22,7 +22,8 @@ disagrees. Read this before planning or building any of his videos.
 ## Look and feel
 
 - **Raw and genuine, not AI slop.** Hard cuts, real screen recordings scrolled by hand, his own voice.
-  No automated camera moves on recordings ("looks like machine"). He records those himself in OBS.
+  No automated camera moves on recordings ("looks like machine"), except the slow push-in or pan to the part
+  being named on a full-screen recording (see below). He records those himself in OBS.
 - **Never show the time bar** (the progress wire and clock at the bottom). Never.
 - **No captions** burned in unless he asks (`CAPTIONS=1`).
 - **No stepped "ladder" cards** (cards climbing on a wire, `steps()`). Use simple animated bullet points.
@@ -50,6 +51,19 @@ disagrees. Read this before planning or building any of his videos.
   - an iCloud sign-out and a factory-reset progress bar
   - signal bars into "5G", with home Wi-Fi crossed out
   - a sign-up field flipping from email to phone number
+
+- **No text boxes. Text sits straight on the background** (rule for every video, Dec 14 2026). Bullets,
+  stat rows, labels and captions are plain text: no filled box, no glass card, no pill behind words. A bullet
+  is a thin glowing dash or mono index number and the text; rows are split by a hairline at most. Glass
+  frames are only for media (screen recordings, reels, photos).
+- **Intros look technical and slick, not flying text cards.** Build the opening as a system diagram:
+  the glowing wire running across the frame, nodes that light up as he names each step, mono labels,
+  numbers counting up, real media plugged into the nodes. No stack of cards sliding in.
+
+- **Mix in full-screen recordings.** When the screen itself is the point (an app's settings, a report, a prompt, a
+  board of reels), show the recording or screenshot edge to edge, no logo bar, no frame, no side bullets, with a slow
+  push-in or pan to the part he's naming and a glow on the exact field. Alternate with the branded framed layout so
+  the video isn't all small previews (Dec 14 2026).
 
 ## The character and B-roll
 
